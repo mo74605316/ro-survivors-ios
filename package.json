@@ -1,0 +1,18 @@
+{
+  "name": "ro-survivors-ios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RO Survivors Native iOS App (Capacitor)",
+  "scripts": {
+    "sync:ios": "npx cap sync ios",
+    "add:ios": "npx cap add ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/filesystem": "^6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/ios": "^6.2.0"
+  }
+}
