@@ -9,7 +9,7 @@ on:
 jobs:
   build-ipa:
     name: Build ROSurvivors.ipa
-    runs-on: macos-13
+    runs-on: macos-latest
 
     steps:
       - name: Checkout repository
