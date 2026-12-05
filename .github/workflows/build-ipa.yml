@@ -83,8 +83,8 @@ jobs:
           rm -rf "$PWD/build/ipa" "$PWD/build/ROSurvivors.ipa"
           mkdir -p "$PWD/build/ipa/Payload"
           cp -R "$APP_PATH" "$PWD/build/ipa/Payload/"
-          (cd "$PWD/build/ipa" && zip -qry "$PWD/build/ROSurvivors.ipa" Payload)
-          ls -lh "$PWD/build/ROSurvivors.ipa"
+          (cd "$GITHUB_WORKSPACE/build/ipa" && zip -qry "$GITHUB_WORKSPACE/build/ROSurvivors.ipa" Payload)
+          ls -lh "$GITHUB_WORKSPACE/build/ROSurvivors.ipa"
 
       - name: Upload ROSurvivors.ipa Artifact
         uses: actions/upload-artifact@v4
