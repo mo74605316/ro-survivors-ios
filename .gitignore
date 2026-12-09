@@ -1,24 +1,9 @@
-# Dependencies & build caches
-node_modules/
-npm-debug.log*
-.npm/
-
-# Native build outputs & caches (root /build only — never ignore www/build/)
-/build/
-*.xcarchive/
+# Generated Xcode project & build artifacts (WebBundle/ IS intentionally tracked for CI)
+*.xcodeproj/
+*.xcworkspace/
+build/
+DerivedData/
 *.ipa
-ios/App/Pods/
-ios/App/build/
-ios/App/DerivedData/
-ios/App/App/public/
-ios/App/App/capacitor.config.json
-ios/App/App/config.xml
-ios/App/.DS_Store
-
-# Personal saves & local temp files
-local_save.json
-local_presets.json
-*.bak
-*.tmp
+*.xcarchive/
 .DS_Store
 Thumbs.db

@@ -1,0 +1,68 @@
+{
+  "name": "raid_nyd",
+  "models": "models.json",
+  "collision": {
+    "file": "walk.bin",
+    "w": 400,
+    "h": 400
+  },
+  "altitude": {
+    "file": "altitude.bin",
+    "w": 400,
+    "h": 400
+  },
+  "width": 200,
+  "height": 200,
+  "lightmapCell": 6,
+  "atlas": "atlas.png",
+  "cells": "cells.bin",
+  "heights": "heights.bin",
+  "walls": "walls.bin",
+  "zoom": 10,
+  "shadow": "shadow.png",
+  "light": "light.png",
+  "minimap": "minimap.png",
+  "textures": [
+    "BACKSIDE.BMP",
+    "nydhogg\\nyd_wall03.bmp",
+    "nydhogg\\nyd_wall02.bmp",
+    "fild02\\nyd_dun01.bmp",
+    "nydhogg\\nyd_bottom02.bmp",
+    "필드바닥\\dg2_bossbottom01.bmp",
+    "필드바닥\\용암던젼_11.BMP",
+    "nydhogg\\nyd_bottom04.bmp",
+    "nydhogg\\nyd_bottom03.bmp",
+    "nydhogg\\nyd_bottom01.bmp",
+    "필드바닥\\태국던전15.bmp",
+    "nydhogg\\nyd_wall01.bmp",
+    "필드바닥\\태국던전12.bmp"
+  ],
+  "warps": [
+    {
+      "name": "N3>B",
+      "from": [
+        200,
+        215
+      ],
+      "to": [
+        200,
+        142
+      ]
+    },
+    {
+      "name": "B>N3",
+      "from": [
+        200,
+        146
+      ],
+      "to": [
+        200,
+        220
+      ]
+    }
+  ],
+  "start": [
+    192,
+    381
+  ]
+}

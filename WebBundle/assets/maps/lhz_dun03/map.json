@@ -1,0 +1,53 @@
+{
+  "name": "lhz_dun03",
+  "models": "models.json",
+  "ambient": "ambient.json",
+  "collision": {
+    "file": "walk.bin",
+    "w": 280,
+    "h": 280
+  },
+  "altitude": {
+    "file": "altitude.bin",
+    "w": 280,
+    "h": 280
+  },
+  "width": 140,
+  "height": 140,
+  "lightmapCell": 6,
+  "atlas": "atlas.png",
+  "cells": "cells.bin",
+  "heights": "heights.bin",
+  "walls": "walls.bin",
+  "zoom": 10,
+  "shadow": "shadow.png",
+  "light": "light.png",
+  "minimap": "minimap.png",
+  "textures": [
+    "BLACK.BMP",
+    "필드바닥\\dun-Lin013.bmp",
+    "필드바닥\\dun-Lin009.bmp",
+    "필드바닥\\dun-Lin012.bmp",
+    "필드바닥\\dun-Lin011.bmp",
+    "기타마을내부\\ST_tile010.bmp",
+    "필드바닥\\기업도시마을02.bmp",
+    "필드바닥\\dun-Lin010.bmp",
+    "필드바닥\\dun-Lin014.bmp",
+    "필드바닥\\i_vill13.bmp",
+    "필드바닥\\dun-Lin007.bmp",
+    "필드바닥\\dun-Lin006.bmp",
+    "필드바닥\\dun-Lin008.bmp",
+    "필드바닥\\dun-Lin003.bmp",
+    "필드바닥\\dun-Lin002.bmp",
+    "필드바닥\\dun-Lin001.bmp",
+    "필드바닥\\dun-Lin005.bmp",
+    "필드바닥\\dun-Lin004.bmp",
+    "기타마을내부\\busi_inpl04.bmp",
+    "기타마을내부\\ingla_cat07.bmp"
+  ],
+  "warps": [],
+  "start": [
+    140,
+    183
+  ]
+}

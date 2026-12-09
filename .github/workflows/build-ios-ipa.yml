@@ -1,0 +1,73 @@
+name: Build Unsigned iOS IPA (RO Survivors)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify WebBundle factory base exists
+        run: |
+          if [ ! -f "WebBundle/index.html" ]; then
+            echo "::error::Missing WebBundle/index.html! Run 'python build_patch.py --init-base' locally before pushing."
+            exit 1
+          fi
+          echo "WebBundle file count: $(find WebBundle -type f | wc -l)"
+          echo "WebBundle total size: $(du -sh WebBundle | cut -f1)"
+
+      - name: Prepare 1024x1024 AppIcon
+        run: |
+          ICON="Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"
+          if [ -f "$ICON" ]; then
+            sips -z 1024 1024 "$ICON" --out "$ICON"
+            sips -g pixelWidth -g pixelHeight "$ICON"
+          fi
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project
+        run: xcodegen generate
+
+      - name: Build Unsigned Release Archive
+        run: |
+          xcodebuild archive \
+            -project ROSurvivors.xcodeproj \
+            -scheme ROSurvivors \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath build/ROSurvivors.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            | tail -n 120
+
+      - name: Package Unsigned IPA
+        run: |
+          APP_PATH="build/ROSurvivors.xcarchive/Products/Applications/ROSurvivors.app"
+          if [ ! -d "$APP_PATH" ]; then
+            echo "::error::Archive succeeded but ROSurvivors.app was not found at $APP_PATH"
+            exit 1
+          fi
+          rm -rf build/ipa_staging build/ROSurvivors-iOS.ipa
+          mkdir -p build/ipa_staging/Payload
+          cp -R "$APP_PATH" build/ipa_staging/Payload/
+          (cd build/ipa_staging && zip -qry ../ROSurvivors-iOS.ipa Payload)
+          ls -lh build/ROSurvivors-iOS.ipa
+
+      - name: Upload ROSurvivors-iOS.ipa Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ROSurvivors-iOS-ipa
+          path: build/ROSurvivors-iOS.ipa
+          retention-days: 30

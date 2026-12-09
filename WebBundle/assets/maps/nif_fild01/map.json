@@ -1,0 +1,41 @@
+{
+  "name": "nif_fild01",
+  "models": "models.json",
+  "ambient": "ambient.json",
+  "collision": {
+    "file": "walk.bin",
+    "w": 400,
+    "h": 400
+  },
+  "altitude": {
+    "file": "altitude.bin",
+    "w": 400,
+    "h": 400
+  },
+  "width": 200,
+  "height": 200,
+  "lightmapCell": 6,
+  "atlas": "atlas.png",
+  "cells": "cells.bin",
+  "heights": "heights.bin",
+  "walls": "walls.bin",
+  "zoom": 10,
+  "shadow": "shadow.png",
+  "light": "light.png",
+  "minimap": "minimap.png",
+  "textures": [
+    "필드바닥\\니플헤임바닥15.bmp",
+    "필드바닥\\니플헤임바닥16.bmp",
+    "필드바닥\\니플헤임바닥13.bmp",
+    "필드바닥\\니플헤임바닥14.bmp",
+    "필드바닥\\니플헤임바닥12.bmp",
+    "필드바닥\\니플헤임바닥21.bmp",
+    "필드바닥\\니플헤임바닥22.bmp",
+    "필드바닥\\니플헤임바닥23.bmp"
+  ],
+  "warps": [],
+  "start": [
+    167,
+    179
+  ]
+}

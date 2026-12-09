@@ -1,0 +1,57 @@
+{
+  "name": "amatsu",
+  "models": "models.json",
+  "ambient": "ambient.json",
+  "collision": {
+    "file": "walk.bin",
+    "w": 316,
+    "h": 316
+  },
+  "altitude": {
+    "file": "altitude.bin",
+    "w": 316,
+    "h": 316
+  },
+  "width": 158,
+  "height": 158,
+  "lightmapCell": 6,
+  "atlas": "atlas.png",
+  "cells": "cells.bin",
+  "heights": "heights.bin",
+  "walls": "walls.bin",
+  "zoom": 10,
+  "shadow": "shadow.png",
+  "light": "light.png",
+  "minimap": "minimap.png",
+  "textures": [
+    "필드바닥\\prt_초원06.bmp",
+    "BACKSIDE.BMP",
+    "필드바닥\\일본바닥19.bmp",
+    "필드바닥\\일본바닥12.bmp",
+    "필드바닥\\일본바닥01.bmp",
+    "필드바닥\\일본바닥18.bmp",
+    "필드바닥\\일본바닥10.bmp",
+    "필드바닥\\일본바닥14.bmp",
+    "필드바닥\\일본바닥23.bmp",
+    "필드바닥\\일본바닥24.bmp",
+    "필드바닥\\일본바닥22.bmp",
+    "필드바닥\\일본바닥25.bmp",
+    "필드바닥\\일본바닥21.bmp",
+    "필드바닥\\일본바닥11.bmp",
+    "필드바닥\\일본바닥02.bmp",
+    "필드바닥\\일본바닥04.bmp",
+    "외부소품\\dadami.BMP",
+    "필드바닥\\일본바닥03.bmp",
+    "필드바닥\\일본바닥05.bmp",
+    "필드바닥\\일본바닥20.bmp",
+    "기타마을\\castle08.bmp",
+    "기타마을\\castle04.bmp",
+    "필드바닥\\일본바닥15.bmp",
+    "기타마을\\castle05.bmp"
+  ],
+  "warps": [],
+  "start": [
+    166,
+    153
+  ]
+}

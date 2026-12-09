@@ -1,0 +1,161 @@
+{
+  "name": "raid_glk",
+  "models": "models.json",
+  "ambient": "ambient.json",
+  "collision": {
+    "file": "walk.bin",
+    "w": 300,
+    "h": 300
+  },
+  "altitude": {
+    "file": "altitude.bin",
+    "w": 300,
+    "h": 300
+  },
+  "width": 150,
+  "height": 150,
+  "lightmapCell": 6,
+  "atlas": "atlas.png",
+  "cells": "cells.bin",
+  "heights": "heights.bin",
+  "walls": "walls.bin",
+  "zoom": 10,
+  "shadow": "shadow.png",
+  "light": "light.png",
+  "minimap": "minimap.png",
+  "textures": [
+    "BACKSIDE.BMP",
+    "기타마을내부\\ingla_cat01.bmp",
+    "기타마을내부\\TN_in006.bmp",
+    "기타마을내부\\TN_in017.bmp",
+    "기타마을내부\\ingla_cat05.bmp",
+    "기타마을내부\\TN_in010.bmp",
+    "기타마을내부\\ingla_kn01.bmp",
+    "기타마을내부\\TN_in001.bmp",
+    "기타마을내부\\TN_in015.bmp",
+    "oldcastle\\oc_bot01.bmp",
+    "기타마을내부\\ingla_cat04.bmp",
+    "내부소품\\ildesk-side1.bmp",
+    "내부소품\\CL-SIDE1.bmp",
+    "내부소품\\BOBO.bmp",
+    "프론테라내부\\prt_shop_wall02.bmp",
+    "기타마을내부\\chpel bottom.bmp",
+    "oldcastle\\oc_bot02.bmp",
+    "oldcastle\\oc_bot17.bmp",
+    "oldcastle\\oc_bot05.bmp",
+    "oldcastle\\oc_bot12.bmp",
+    "oldcastle\\oc_bot11.bmp",
+    "oldcastle\\oc_bot14.bmp",
+    "기타마을내부\\alde-in-carpet.bmp",
+    "oldcastle\\oc_bot03.bmp",
+    "oldcastle\\oc_bot16.bmp",
+    "oldcastle\\oc_bot13.bmp",
+    "oldcastle\\oc_bot06.bmp",
+    "oldcastle\\oc_bot04.bmp",
+    "기타마을내부\\ingla_cat07.bmp",
+    "기타마을내부\\ingla_cat03.bmp",
+    "기타마을내부\\TN_in003.bmp",
+    "기타마을내부\\ingla_cat06.bmp",
+    "필드바닥\\아레나바닥7.bmp",
+    "내부소품\\jangsikjang.bmp",
+    "oldcastle\\oc_bot08.bmp",
+    "기타마을내부\\ingla_kn03.bmp",
+    "프론테라내부\\book-1.bmp",
+    "oldcastle\\oc_bot07.bmp",
+    "기타마을내부\\ingla_kn02.bmp",
+    "프론테라내부\\prt_shop_wall05.bmp",
+    "기타마을내부\\TN_in007.bmp",
+    "필드바닥\\g-dun-3.bmp",
+    "필드바닥\\g-dun-1.bmp",
+    "필드바닥\\고문실바닥.bmp",
+    "기타마을내부\\uno_bottom06.BMP",
+    "필드바닥\\g-dun-0.bmp",
+    "필드바닥\\g-dun-2.bmp",
+    "oldcastle\\oc_bot10.bmp",
+    "기타마을내부\\aru_nechpl06.bmp",
+    "oldcastle\\oc_bot09.bmp",
+    "기타마을내부\\TN_in018.bmp",
+    "기타마을내부\\TN_in019.bmp",
+    "필드바닥\\gl_sew03.bmp",
+    "기타마을내부\\ingla_cat09.bmp",
+    "기타마을내부\\aru_nechapel04.bmp",
+    "외부소품\\gl_13.bmp",
+    "oldcastle\\oc_100.bmp",
+    "외부소품\\gl_11.bmp",
+    "oldcastle\\oc_bot15.bmp",
+    "필드바닥\\moc-assin_05.bmp",
+    "기타마을내부\\ingla_wall00.bmp"
+  ],
+  "warps": [
+    {
+      "name": "R0>R3",
+      "from": [
+        45,
+        118
+      ],
+      "to": [
+        43,
+        128
+      ]
+    },
+    {
+      "name": "R3>R0",
+      "from": [
+        44,
+        123
+      ],
+      "to": [
+        46,
+        113
+      ]
+    },
+    {
+      "name": "R3>R4",
+      "from": [
+        50,
+        128
+      ],
+      "to": [
+        74,
+        130
+      ]
+    },
+    {
+      "name": "R4>R3",
+      "from": [
+        69,
+        129
+      ],
+      "to": [
+        45,
+        128
+      ]
+    },
+    {
+      "name": "R4>R2",
+      "from": [
+        148,
+        166
+      ],
+      "to": [
+        143,
+        177
+      ]
+    },
+    {
+      "name": "R2>R4",
+      "from": [
+        148,
+        175
+      ],
+      "to": [
+        148,
+        160
+      ]
+    }
+  ],
+  "start": [
+    200,
+    58
+  ]
+}

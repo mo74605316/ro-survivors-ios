@@ -1,0 +1,38 @@
+{
+  "name": "thor_v03",
+  "models": "models.json",
+  "collision": {
+    "file": "walk.bin",
+    "w": 300,
+    "h": 300
+  },
+  "altitude": {
+    "file": "altitude.bin",
+    "w": 300,
+    "h": 300
+  },
+  "width": 150,
+  "height": 150,
+  "lightmapCell": 6,
+  "atlas": "atlas.png",
+  "cells": "cells.bin",
+  "heights": "heights.bin",
+  "walls": "walls.bin",
+  "zoom": 10,
+  "shadow": "shadow.png",
+  "light": "light.png",
+  "minimap": "minimap.png",
+  "textures": [
+    "BACKSIDE.BMP",
+    "필드바닥\\토르동굴_05.bmp",
+    "필드바닥\\토르동굴_04.bmp",
+    "필드바닥\\토르동굴_01.bmp",
+    "필드바닥\\토르동굴_03.bmp",
+    "필드바닥\\토르동굴_02.bmp"
+  ],
+  "warps": [],
+  "start": [
+    147,
+    147
+  ]
+}

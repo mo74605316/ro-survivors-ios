@@ -1,0 +1,59 @@
+{
+  "name": "raid_dth",
+  "models": "models.json",
+  "ambient": "ambient.json",
+  "collision": {
+    "file": "walk.bin",
+    "w": 400,
+    "h": 300
+  },
+  "altitude": {
+    "file": "altitude.bin",
+    "w": 400,
+    "h": 300
+  },
+  "width": 200,
+  "height": 150,
+  "lightmapCell": 6,
+  "atlas": "atlas.png",
+  "cells": "cells.bin",
+  "heights": "heights.bin",
+  "walls": "walls.bin",
+  "zoom": 10,
+  "shadow": "shadow.png",
+  "light": "light.png",
+  "minimap": "minimap.png",
+  "textures": [
+    "BLACK.BMP",
+    "필드바닥\\니플헤임바닥15.bmp",
+    "필드바닥\\니플헤임바닥13.bmp",
+    "필드바닥\\니플헤임바닥14.bmp",
+    "필드바닥\\니플헤임바닥16.bmp",
+    "필드바닥\\니플헤임바닥18.bmp",
+    "필드바닥\\니플헤임바닥24.bmp",
+    "필드바닥\\니플헤임바닥25.bmp",
+    "필드바닥\\니플헤임바닥19.bmp",
+    "필드바닥\\니플헤임바닥20.bmp",
+    "필드바닥\\니플헤임바닥17.bmp",
+    "필드바닥\\니플헤임바닥21.bmp",
+    "필드바닥\\니플헤임바닥12.bmp",
+    "필드바닥\\니플헤임바닥22.bmp",
+    "필드바닥\\니플헤임바닥01.bmp",
+    "필드바닥\\니플헤임바닥03.bmp",
+    "필드바닥\\니플헤임바닥07.bmp",
+    "필드바닥\\니플헤임바닥06.bmp",
+    "필드바닥\\니플헤임바닥05.bmp",
+    "필드바닥\\니플헤임바닥23.bmp",
+    "필드바닥\\니플헤임바닥04.bmp",
+    "필드바닥\\니플헤임바닥02.bmp",
+    "필드바닥\\니플헤임바닥09.bmp",
+    "필드바닥\\니플헤임바닥10.bmp",
+    "필드바닥\\니플헤임바닥08.bmp",
+    "필드바닥\\니플헤임바닥11.bmp"
+  ],
+  "warps": [],
+  "start": [
+    195,
+    252
+  ]
+}

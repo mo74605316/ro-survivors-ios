@@ -1,0 +1,45 @@
+{
+  "name": "gl_church",
+  "models": "models.json",
+  "ambient": "ambient.json",
+  "collision": {
+    "file": "walk.bin",
+    "w": 312,
+    "h": 312
+  },
+  "altitude": {
+    "file": "altitude.bin",
+    "w": 312,
+    "h": 312
+  },
+  "width": 156,
+  "height": 156,
+  "lightmapCell": 6,
+  "atlas": "atlas.png",
+  "cells": "cells.bin",
+  "heights": "heights.bin",
+  "walls": "walls.bin",
+  "zoom": 10,
+  "shadow": "shadow.png",
+  "light": "light.png",
+  "minimap": "minimap.png",
+  "textures": [
+    "필드바닥\\gp-lostdun_g03.bmp",
+    "기타마을내부\\gla-floor2.bmp",
+    "기타마을내부\\gla_chu3.bmp",
+    "기타마을내부\\gla_chu2.bmp",
+    "기타마을내부\\gla_chu1-1.bmp",
+    "기타마을내부\\gla_chu2-1.bmp",
+    "기타마을내부\\gla_chu1.bmp",
+    "기타마을내부\\gla-floor1.bmp",
+    "기타마을내부\\gla-floor3.bmp",
+    "기타마을내부\\gla-carpet3.bmp",
+    "기타마을내부\\gla-carpet2.bmp",
+    "기타마을내부\\gla-carpet1.bmp"
+  ],
+  "warps": [],
+  "start": [
+    124,
+    148
+  ]
+}

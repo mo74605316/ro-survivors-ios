@@ -1,0 +1,39 @@
+{
+  "name": "raid_cata",
+  "models": "models.json",
+  "collision": {
+    "file": "walk.bin",
+    "w": 300,
+    "h": 240
+  },
+  "altitude": {
+    "file": "altitude.bin",
+    "w": 300,
+    "h": 240
+  },
+  "width": 150,
+  "height": 120,
+  "lightmapCell": 6,
+  "atlas": "atlas.png",
+  "cells": "cells.bin",
+  "heights": "heights.bin",
+  "walls": "walls.bin",
+  "zoom": 10,
+  "shadow": "shadow.png",
+  "light": "light.png",
+  "minimap": "minimap.png",
+  "textures": [
+    "BACKSIDE.BMP",
+    "필드바닥\\dg1_bottom06.bmp",
+    "필드바닥\\dg1_bottom04.bmp",
+    "필드바닥\\dg1_bottom03.bmp",
+    "필드바닥\\dg1_bottom02.bmp",
+    "필드바닥\\dg1_bottom05.bmp",
+    "필드바닥\\dg1_bottom01.bmp"
+  ],
+  "warps": [],
+  "start": [
+    266,
+    113
+  ]
+}

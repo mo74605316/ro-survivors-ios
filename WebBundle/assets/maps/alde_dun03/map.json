@@ -1,0 +1,46 @@
+{
+  "name": "alde_dun03",
+  "models": "models.json",
+  "ambient": "ambient.json",
+  "collision": {
+    "file": "walk.bin",
+    "w": 300,
+    "h": 300
+  },
+  "altitude": {
+    "file": "altitude.bin",
+    "w": 300,
+    "h": 300
+  },
+  "width": 150,
+  "height": 150,
+  "lightmapCell": 6,
+  "atlas": "atlas.png",
+  "cells": "cells.bin",
+  "heights": "heights.bin",
+  "walls": "walls.bin",
+  "zoom": 10,
+  "shadow": "shadow.png",
+  "light": "light.png",
+  "minimap": "minimap.png",
+  "textures": [
+    "필드바닥\\시계탑던전03.bmp",
+    "필드바닥\\시계탑던전01.bmp",
+    "필드바닥\\시계탑던전바닥01.bmp",
+    "기타마을내부\\시계탑내부바닥04.bmp",
+    "필드바닥\\시계탑던전02.bmp",
+    "필드바닥\\시계탑던전바닥01-01.bmp",
+    "필드바닥\\시계탑던전바닥02.bmp",
+    "필드바닥\\시계탑던전07.bmp",
+    "필드바닥\\시계탑내부벽3.bmp",
+    "기타마을내부\\시계탑내부바닥01.bmp",
+    "기타마을내부\\시계탑내부벽.bmp",
+    "기타마을내부\\시계탑내부벽2.bmp",
+    "기타마을내부\\시계탑내부바닥03.bmp"
+  ],
+  "warps": [],
+  "start": [
+    149,
+    150
+  ]
+}

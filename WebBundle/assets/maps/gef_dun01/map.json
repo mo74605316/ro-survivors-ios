@@ -1,0 +1,42 @@
+{
+  "name": "gef_dun01",
+  "models": "models.json",
+  "ambient": "ambient.json",
+  "collision": {
+    "file": "walk.bin",
+    "w": 300,
+    "h": 300
+  },
+  "altitude": {
+    "file": "altitude.bin",
+    "w": 300,
+    "h": 300
+  },
+  "width": 150,
+  "height": 150,
+  "lightmapCell": 6,
+  "atlas": "atlas.png",
+  "cells": "cells.bin",
+  "heights": "heights.bin",
+  "walls": "walls.bin",
+  "zoom": 10,
+  "shadow": "shadow.png",
+  "light": "light.png",
+  "minimap": "minimap.png",
+  "textures": [
+    "필드바닥\\수도원언덕3.bmp",
+    "필드바닥\\수도원언덕1.bmp",
+    "필드바닥\\수도원언덕2.bmp",
+    "필드바닥\\수도원바닥2.bmp",
+    "필드바닥\\수도원바닥6.bmp",
+    "필드바닥\\수도원바닥5.bmp",
+    "필드바닥\\수도원바닥4.bmp",
+    "필드바닥\\수도원바닥3.bmp",
+    "필드바닥\\수도원바닥1.bmp"
+  ],
+  "warps": [],
+  "start": [
+    131,
+    150
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "name": "raid_xmd",
+  "models": "models.json",
+  "ambient": "ambient.json",
+  "collision": {
+    "file": "walk.bin",
+    "w": 260,
+    "h": 260
+  },
+  "altitude": {
+    "file": "altitude.bin",
+    "w": 260,
+    "h": 260
+  },
+  "width": 130,
+  "height": 130,
+  "lightmapCell": 6,
+  "atlas": "atlas.png",
+  "cells": "cells.bin",
+  "heights": "heights.bin",
+  "walls": "walls.bin",
+  "zoom": 10,
+  "shadow": "shadow.png",
+  "light": "light.png",
+  "minimap": "minimap.png",
+  "textures": [
+    "BACKSIDE.BMP",
+    "필드바닥\\장난감던전벽01.bmp",
+    "필드바닥\\장난감던전벽02.bmp",
+    "내부소품\\xmas-s4.bmp",
+    "필드바닥\\장난감던전벽03.bmp",
+    "필드바닥\\장난감던전바닥01.bmp",
+    "필드바닥\\장난감던전바닥02.bmp",
+    "내부소품\\xmas-s3.bmp",
+    "내부소품\\xmas-s1.bmp",
+    "외부소품\\xmas_form04.BMP",
+    "내부소품\\xmas-s5.bmp",
+    "기타마을\\xmas_box03.bmp",
+    "내부소품\\xmas_die1.bmp",
+    "필드바닥\\장난감던전블럭.bmp"
+  ],
+  "warps": [
+    {
+      "name": "R1>R2",
+      "from": [
+        122,
+        182
+      ],
+      "to": [
+        132,
+        186
+      ]
+    },
+    {
+      "name": "R2>R1",
+      "from": [
+        127,
+        184
+      ],
+      "to": [
+        117,
+        180
+      ]
+    },
+    {
+      "name": "R2>R3",
+      "from": [
+        182,
+        137
+      ],
+      "to": [
+        186,
+        127
+      ]
+    },
+    {
+      "name": "R3>R2",
+      "from": [
+        184,
+        132
+      ],
+      "to": [
+        180,
+        142
+      ]
+    },
+    {
+      "name": "R3>R4",
+      "from": [
+        200,
+        108
+      ],
+      "to": [
+        202,
+        99
+      ]
+    },
+    {
+      "name": "R4>R3",
+      "from": [
+        201,
+        104
+      ],
+      "to": [
+        199,
+        113
+      ]
+    },
+    {
+      "name": "R4>R0",
+      "from": [
+        161,
+        48
+      ],
+      "to": [
+        159,
+        39
+      ]
+    },
+    {
+      "name": "R0>R4",
+      "from": [
+        160,
+        44
+      ],
+      "to": [
+        164,
+        53
+      ]
+    }
+  ],
+  "start": [
+    61,
+    197
+  ]
+}

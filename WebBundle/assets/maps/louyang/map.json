@@ -1,0 +1,50 @@
+{
+  "name": "louyang",
+  "models": "models.json",
+  "ambient": "ambient.json",
+  "collision": {
+    "file": "walk.bin",
+    "w": 360,
+    "h": 360
+  },
+  "altitude": {
+    "file": "altitude.bin",
+    "w": 360,
+    "h": 360
+  },
+  "width": 180,
+  "height": 180,
+  "lightmapCell": 6,
+  "atlas": "atlas.png",
+  "cells": "cells.bin",
+  "heights": "heights.bin",
+  "walls": "walls.bin",
+  "zoom": 10,
+  "shadow": "shadow.png",
+  "light": "light.png",
+  "minimap": "minimap.png",
+  "textures": [
+    "BLACK.BMP",
+    "필드바닥\\중국바닥06.bmp",
+    "필드바닥\\중국바닥12.bmp",
+    "필드바닥\\중국바닥08.bmp",
+    "필드바닥\\중국바닥09.bmp",
+    "필드바닥\\중국바닥13.bmp",
+    "필드바닥\\중국바닥05.bmp",
+    "필드바닥\\중국바닥07.bmp",
+    "필드바닥\\중국바닥10.bmp",
+    "필드바닥\\중국바닥04.bmp",
+    "필드바닥\\중국바닥01.bmp",
+    "필드바닥\\중국바닥03.bmp",
+    "필드바닥\\중국바닥02.bmp",
+    "기타마을\\ch_w03.BMP",
+    "필드바닥\\중국바닥11.bmp",
+    "기타마을\\ch_wall.bmp",
+    "기타마을내부\\japan_bottom01.BMP"
+  ],
+  "warps": [],
+  "start": [
+    180,
+    182
+  ]
+}
