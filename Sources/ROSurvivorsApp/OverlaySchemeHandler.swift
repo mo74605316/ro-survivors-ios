@@ -46,6 +46,10 @@ final class OverlaySchemeHandler: NSObject, WKURLSchemeHandler {
         while relPath.hasPrefix("/") {
             relPath.removeFirst()
         }
+        // Guard against root-relative shifts like `rogame://build/main.js` where the first segment became `host`
+        if let host = url.host, !host.isEmpty, host.lowercased() != "app" {
+            relPath = relPath.isEmpty ? host : "\(host)/\(relPath)"
+        }
         if relPath.isEmpty {
             relPath = "index.html"
         }
@@ -165,10 +169,12 @@ final class OverlaySchemeHandler: NSObject, WKURLSchemeHandler {
     }
 
     private static func mimeType(for path: String) -> String {
+        let last = (path as NSString).lastPathComponent.lowercased()
+        if last == "css2" { return "text/css; charset=utf-8" }
         let ext = (path as NSString).pathExtension.lowercased()
         switch ext {
         case "html", "htm": return "text/html; charset=utf-8"
-        case "js", "mjs": return "application/javascript; charset=utf-8"
+        case "js", "mjs": return "text/javascript; charset=utf-8"
         case "css": return "text/css; charset=utf-8"
         case "json": return "application/json; charset=utf-8"
         case "webmanifest": return "application/manifest+json; charset=utf-8"

@@ -21,7 +21,12 @@ jobs:
             echo "::error::Missing WebBundle/index.html! Run 'python build_patch.py --init-base' locally before pushing."
             exit 1
           fi
+          if [ ! -d "WebBundle/build" ] || [ -z "$(ls -A WebBundle/build)" ]; then
+            echo "::error::Missing WebBundle/build/ JS/CSS files! Check .gitignore (/build/ vs build/)."
+            exit 1
+          fi
           echo "WebBundle file count: $(find WebBundle -type f | wc -l)"
+          echo "WebBundle/build file count: $(find WebBundle/build -type f | wc -l)"
           echo "WebBundle total size: $(du -sh WebBundle | cut -f1)"
 
       - name: Prepare 1024x1024 AppIcon

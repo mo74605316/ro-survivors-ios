@@ -1,7 +1,7 @@
-# Generated Xcode project & build artifacts (WebBundle/ IS intentionally tracked for CI)
+# Generated Xcode project & root build artifacts (WebBundle/ & WebBundle/build/ ARE tracked for CI)
 *.xcodeproj/
 *.xcworkspace/
-build/
+/build/
 DerivedData/
 *.ipa
 *.xcarchive/
