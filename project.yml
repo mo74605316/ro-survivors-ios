@@ -21,6 +21,7 @@ targets:
     sources:
       - path: Sources/ROSurvivorsApp
       - path: Resources/Assets.xcassets
+      - path: Resources/LaunchScreen.storyboard
       - path: Resources/native_offline_bridge.js
         buildPhase: resources
       - path: WebBundle

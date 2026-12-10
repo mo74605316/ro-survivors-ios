@@ -3,6 +3,51 @@
   if (window.__RO_NATIVE_BRIDGE_INSTALLED__) return;
   window.__RO_NATIVE_BRIDGE_INSTALLED__ = true;
 
+  // Global on-screen error bar for iOS WKWebView diagnostics (never fail silently)
+  if (!window.__RO_ERR_BANNER_INSTALLED__) {
+    window.__RO_ERR_BANNER_INSTALLED__ = true;
+    const showErr = function (msg) {
+      try {
+        const s = String(msg || "Unknown error");
+        let el = document.getElementById("ro-err-bar");
+        if (!el) {
+          el = document.createElement("div");
+          el.id = "ro-err-bar";
+          el.style.cssText =
+            "position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:999999;" +
+            "background:rgba(150,20,25,.94);color:#fff;font:600 12px/1.4 -apple-system,sans-serif;" +
+            "padding:8px 10px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.45);" +
+            "word-break:break-word;max-height:36vh;overflow:auto;-webkit-user-select:text;user-select:text;";
+          const row = document.createElement("div");
+          row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;font-weight:800;";
+          row.innerHTML =
+            '<span>JS Error</span><div>' +
+            '<button id="ro-err-cp" type="button" style="margin-right:6px;padding:2px 8px;border:0;border-radius:6px;background:#fff;color:#7a1015;font-weight:800;">複製</button>' +
+            '<button id="ro-err-x" type="button" style="padding:2px 8px;border:0;border-radius:6px;background:rgba(255,255,255,.22);color:#fff;font-weight:800;">✕</button></div>';
+          const pre = document.createElement("pre");
+          pre.id = "ro-err-txt";
+          pre.style.cssText = "margin:0;white-space:pre-wrap;font:11px/1.35 ui-monospace,monospace;";
+          el.append(row, pre);
+          (document.body || document.documentElement).appendChild(el);
+          document.getElementById("ro-err-x").onclick = () => el.remove();
+          document.getElementById("ro-err-cp").onclick = () => {
+            try { navigator.clipboard && navigator.clipboard.writeText(pre.textContent); } catch (_) {}
+          };
+        }
+        const pre = document.getElementById("ro-err-txt");
+        if (pre) pre.textContent = (pre.textContent ? pre.textContent + "\n" : "") + s;
+      } catch (_) {}
+    };
+    window.__RO_SHOW_ERR__ = showErr;
+    window.addEventListener("error", (e) => {
+      showErr("[Error] " + (e.message || e) + " @ " + (e.filename || "") + ":" + (e.lineno || 0));
+    });
+    window.addEventListener("unhandledrejection", (e) => {
+      const r = e && e.reason;
+      showErr("[Promise] " + ((r && r.stack) || (r && r.message) || r));
+    });
+  }
+
   const vaultPayload = window.__RO_NATIVE_VAULT__ || {};
 
   function postVault(msg) {

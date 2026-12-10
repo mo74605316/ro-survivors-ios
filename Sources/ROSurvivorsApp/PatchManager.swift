@@ -115,6 +115,7 @@ final class PatchManager {
     ///      leaves `patch_active/` untouched (automatic rollback).
     func processPendingPatchIfNeeded() -> PatchOutcome {
         ensureDirectoriesExist()
+        clearStalePatchIfBundleIsNewer()
 
         let fm = FileManager.default
         guard fm.fileExists(atPath: patchZipURL.path) else {
@@ -236,6 +237,29 @@ final class PatchManager {
             }
             try? fm.moveItem(at: patchZipURL, to: patchCorruptedURL)
             return .failed(reason: error.localizedDescription)
+        }
+    }
+
+    /// If a newly installed `.ipa` has a newer built-in `WebBundle` than an old sandbox `patch_active/`,
+    /// automatically clears stale overlay files so old patches never shadow the new factory base.
+    /// `Documents/saves/` is NEVER touched.
+    private func clearStalePatchIfBundleIsNewer() {
+        let fm = FileManager.default
+        guard fm.fileExists(atPath: patchInfoURL.path),
+              let webBundleIndex = Bundle.main.url(forResource: "WebBundle", withExtension: nil)?
+                .appendingPathComponent("index.html"),
+              let bundleAttrs = try? fm.attributesOfItem(atPath: webBundleIndex.path),
+              let bundleDate = bundleAttrs[.modificationDate] as? Date,
+              let patchAttrs = try? fm.attributesOfItem(atPath: patchInfoURL.path),
+              let patchDate = patchAttrs[.modificationDate] as? Date else {
+            return
+        }
+        if bundleDate > patchDate.addingTimeInterval(2) {
+            if let items = try? fm.contentsOfDirectory(at: patchActiveURL, includingPropertiesForKeys: nil) {
+                for item in items {
+                    try? fm.removeItem(at: item)
+                }
+            }
         }
     }
 

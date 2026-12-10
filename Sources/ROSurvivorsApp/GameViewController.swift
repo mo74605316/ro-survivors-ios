@@ -88,6 +88,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
         }
 
         let config = WKWebViewConfiguration()
+        config.defaultWebpagePreferences.preferredContentMode = .mobile
         config.allowsInlineMediaPlayback = true
         config.mediaTypesRequiringUserActionForPlayback = []
         config.allowsPictureInPictureMediaPlayback = false

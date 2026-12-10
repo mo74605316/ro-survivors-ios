@@ -60,22 +60,23 @@ html.touch #hud #ro-mt-btn{left:12px;bottom:98px}
 .ro-cs-hint,.ro-cs-max{margin-top:8px;font-size:11.5px;color:var(--ro-muted);line-height:1.45}
 
 /* Phase 6: Mobile Portrait Mode Layout Refactored from mobile_offline + iOS Safe Area + All v2 Features */
+html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html.touch #hud #ro-mt-btn{left:max(12px,env(safe-area-inset-left));bottom:calc(max(10px,env(safe-area-inset-bottom)) + 74px)}
 @media(orientation:portrait)and (max-width:1024px){
-  /* 1. Landing / Title Screen & CharSelect: single-column centered stack, zero right-edge clipping */
-  #splash{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;box-sizing:border-box;width:100vw;padding:calc(max(14px,env(safe-area-inset-top)) + 48px) max(12px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
-  body.sp-on .sp-top{left:50%;right:auto;transform:translateX(-50%);top:max(10px,env(safe-area-inset-top));max-width:calc(100vw - 16px);flex-wrap:nowrap;justify-content:center;gap:6px}
-  .sp-top .sp-news-btn,.sp-top .sp-lang-btn{white-space:nowrap;flex-shrink:0;height:32px;padding:0 11px;font-size:12.5px}
-  #charselect{padding-top:calc(max(12px,env(safe-area-inset-top)) + 50px)!important}
-  .sp-logo{width:100%;max-width:min(92vw,400px);gap:6px;zoom:1;align-items:center}
-  .sp-logo-name span{font-size:clamp(54px,16vw,96px)}
-  .sp-logo-name b{font-size:clamp(20px,5.8vw,34px);padding:.12em .9em .1em}
-  .sp-logo small{font-size:clamp(12px,3.4vw,15px);max-width:92vw}
+  /* 1. Landing / Title Screen & CharSelect: single-column centered stack, zero right/left clipping even at 320px */
+  #splash{display:flex!important;flex-direction:column!important;align-items:center;justify-content:center;gap:14px;box-sizing:border-box;width:100vw;max-width:100vw;padding:calc(max(12px,env(safe-area-inset-top)) + 44px) max(10px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+  body.sp-on .sp-top,body:has(#splash:not(.menu)) .sp-top{left:0!important;right:0!important;transform:none!important;top:max(8px,env(safe-area-inset-top))!important;width:100%!important;max-width:100vw!important;padding:0 6px;box-sizing:border-box;flex-wrap:nowrap;justify-content:center;gap:5px}
+  .sp-top .sp-news-btn,.sp-top .sp-lang-btn{white-space:nowrap;flex-shrink:0;height:30px;padding:0 10px;font-size:12px}
+  #charselect{padding-top:calc(max(12px,env(safe-area-inset-top)) + 48px)!important}
+  .sp-logo{width:100%;max-width:min(92vw,400px);gap:6px;zoom:1!important;align-items:center}
+  .sp-logo-name span{font-size:clamp(46px,15vw,92px)}
+  .sp-logo-name b{font-size:clamp(18px,5.4vw,32px);padding:.12em .9em .1em}
+  .sp-logo small{font-size:clamp(11px,3.2vw,15px);max-width:92vw}
   .sp-tags{display:none}
-  .sp-card{width:min(92vw,400px);max-width:calc(100vw - 24px);max-height:calc(100dvh - 230px - env(safe-area-inset-top) - env(safe-area-inset-bottom));margin:0 auto;box-sizing:border-box}
-  .sp-card .ro-title{padding:10px 14px;font-size:var(--fs-lg)}
-  .sp-card .ro-body{padding:12px 14px;gap:8px}
-  .sp-feat{font-size:var(--fs-md);padding:8px 10px}
+  .sp-card{width:min(92vw,400px);max-width:calc(100vw - 20px);max-height:calc(100dvh - 190px - env(safe-area-inset-top) - env(safe-area-inset-bottom));margin:0 auto;box-sizing:border-box}
+  .sp-card .ro-title{padding:9px 14px;font-size:var(--fs-lg)}
+  .sp-card .ro-body{padding:10px 12px;gap:7px}
+  .sp-feat,.sp-feat:nth-child(n+2){display:flex!important;font-size:var(--fs-md);padding:7px 9px}
   /* 2. Town (Prontera) Portrait Layout & Safe Area */
   #lobby-place{top:max(10px,env(safe-area-inset-top))}
   #chat-toggle{top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left))}
@@ -106,6 +107,12 @@ html.touch #hud #ro-mt-btn{left:max(12px,env(safe-area-inset-left));bottom:calc(
 @media(orientation:portrait)and (max-width:420px){
   #skillbar .skill-slot{width:36px;height:36px;border-radius:9px}
   #skillbar .skill-slot img{width:24px;height:24px}
+}
+@media(orientation:portrait)and (max-width:390px){
+  .sp-top .sp-news-btn,.sp-top .sp-lang-btn{height:27px;padding:0 7px;font-size:11px}
+  .sp-feat,.sp-feat:nth-child(n+2){padding:5px 7px;font-size:11.5px;line-height:1.3}
+  .sp-logo-name span{font-size:44px}
+  .sp-logo-name b{font-size:17px}
 }
 @media(orientation:portrait)and (max-width:360px){
   #skillbar .skill-slot{width:32px;height:32px;border-radius:8px}
