@@ -8,6 +8,9 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
     ) -> Bool {
+        // Immediately initialize Documents/README_ROSurvivors.txt, saves/, and patch_active/
+        PatchManager.shared.ensureDirectoriesExist()
+
         let win = UIWindow(frame: UIScreen.main.bounds)
         win.backgroundColor = .black
         win.rootViewController = GameViewController()

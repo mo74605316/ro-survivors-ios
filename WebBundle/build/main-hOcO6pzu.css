@@ -62,9 +62,11 @@ html.touch #hud #ro-mt-btn{left:12px;bottom:98px}
 /* Phase 6: Mobile Portrait Mode Layout Refactored from mobile_offline + iOS Safe Area + All v2 Features */
 html.touch #hud #ro-mt-btn{left:max(12px,env(safe-area-inset-left));bottom:calc(max(10px,env(safe-area-inset-bottom)) + 74px)}
 @media(orientation:portrait)and (max-width:1024px){
-  /* 1. Landing / Title Screen: single-column centered stack, zero right-edge clipping */
-  #splash{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;box-sizing:border-box;width:100vw;padding:calc(max(14px,env(safe-area-inset-top)) + 44px) max(12px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
-  body:has(#splash:not(.menu)) .sp-top{left:50%;right:auto;transform:translateX(-50%);top:max(10px,env(safe-area-inset-top));max-width:calc(100vw - 16px);flex-wrap:nowrap;justify-content:center;gap:6px}
+  /* 1. Landing / Title Screen & CharSelect: single-column centered stack, zero right-edge clipping */
+  #splash{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;box-sizing:border-box;width:100vw;padding:calc(max(14px,env(safe-area-inset-top)) + 48px) max(12px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+  body.sp-on .sp-top{left:50%;right:auto;transform:translateX(-50%);top:max(10px,env(safe-area-inset-top));max-width:calc(100vw - 16px);flex-wrap:nowrap;justify-content:center;gap:6px}
+  .sp-top .sp-news-btn,.sp-top .sp-lang-btn{white-space:nowrap;flex-shrink:0;height:32px;padding:0 11px;font-size:12.5px}
+  #charselect{padding-top:calc(max(12px,env(safe-area-inset-top)) + 50px)!important}
   .sp-logo{width:100%;max-width:min(92vw,400px);gap:6px;zoom:1;align-items:center}
   .sp-logo-name span{font-size:clamp(54px,16vw,96px)}
   .sp-logo-name b{font-size:clamp(20px,5.8vw,34px);padding:.12em .9em .1em}
@@ -89,8 +91,8 @@ html.touch #hud #ro-mt-btn{left:max(12px,env(safe-area-inset-left));bottom:calc(
   #hud #ro-mt-btn,html.touch #hud #ro-mt-btn{left:auto;right:max(10px,env(safe-area-inset-right));bottom:calc(max(10px,env(safe-area-inset-bottom)) + 98px);min-width:80px;height:40px;padding:3px 10px;font-size:12px}
   /* 4. Modals, Expedition Category Tabs, Card Synth +5, Jeweler 23-Job Picker, Upgrade Picker */
   .ro-window{max-width:calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right));max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
-  .stg-cats{display:flex;flex-wrap:wrap;gap:4px;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .stg-cats .inv-chip{flex:0 0 auto;white-space:nowrap;padding:3px 8px;font-size:11px}
+  .stg-cats{display:flex;flex-wrap:wrap;gap:5px;width:100%;max-width:100%;box-sizing:border-box;padding:2px 0 6px;margin-bottom:4px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .stg-cats .inv-chip{flex:0 0 auto;white-space:nowrap;padding:4px 9px;font-size:11.5px}
   .tabs{flex-wrap:wrap;gap:4px}
   .jw-job-box{max-height:130px}
   .jw-job-grp{flex-direction:column;gap:3px}

@@ -196,4 +196,68 @@ final class SaveVaultBridge: NSObject, WKScriptMessageHandler {
             try? data.write(to: localStorageBackupURL, options: .atomic)
         }
     }
+
+    // MARK: - Native Document Picker Import / Export Helpers
+
+    enum VaultImportError: LocalizedError {
+        case unreadableFile
+        case invalidJSONFormat
+
+        var errorDescription: String? {
+            switch self {
+            case .unreadableFile:
+                return "無法讀取選取的檔案內容"
+            case .invalidJSONFormat:
+                return "檔案不是有效的 RO倖存者 local_save.json 存檔格式（缺少 accounts 或 doc 欄位）"
+            }
+        }
+    }
+
+    /// Validates and atomically imports a user-picked `local_save.json` into `Documents/saves/local_save.json`.
+    func importSaveFile(from sourceURL: URL) throws {
+        let scoped = sourceURL.startAccessingSecurityScopedResource()
+        defer {
+            if scoped { sourceURL.stopAccessingSecurityScopedResource() }
+        }
+
+        guard let raw = try? Data(contentsOf: sourceURL), !raw.isEmpty else {
+            throw VaultImportError.unreadableFile
+        }
+        guard let obj = try? JSONSerialization.jsonObject(with: raw) as? [String: Any],
+              (obj["accounts"] is [String: Any] || obj["doc"] is [String: Any]) else {
+            throw VaultImportError.invalidJSONFormat
+        }
+
+        try ioQueue.sync {
+            let fm = FileManager.default
+            try? fm.createDirectory(at: savesDirURL, withIntermediateDirectories: true)
+
+            let backupURL = savesDirURL.appendingPathComponent("local_save.backup.json", isDirectory: false)
+            if fm.fileExists(atPath: saveFileURL.path) {
+                try? fm.removeItem(at: backupURL)
+                try? fm.copyItem(at: saveFileURL, to: backupURL)
+            }
+            try raw.write(to: saveFileURL, options: .atomic)
+
+            // Clear stale session/sync cache keys so the newly imported account loads cleanly on reload
+            let staleKeys = localStorageMap.keys.filter {
+                $0 == "ro-survivors-session" || $0.hasPrefix("ro-survivors-sync.") || $0.hasPrefix("ro-survivors.run.v1.")
+            }
+            for k in staleKeys {
+                localStorageMap.removeValue(forKey: k)
+            }
+            if let defAcct = obj["active_default"] as? String, !defAcct.isEmpty {
+                localStorageMap["ro-last-username"] = defAcct
+            }
+            persistLocalStorageLocked()
+        }
+    }
+
+    /// Flushes pending disk writes and returns the canonical `Documents/saves/local_save.json` URL if present.
+    func exportSaveURL() -> URL? {
+        ioQueue.sync {
+            let fm = FileManager.default
+            return fm.fileExists(atPath: saveFileURL.path) ? saveFileURL : nil
+        }
+    }
 }

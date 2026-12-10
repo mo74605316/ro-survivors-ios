@@ -77,13 +77,13 @@ final class PatchManager {
         try? fm.createDirectory(at: savesDirURL, withIntermediateDirectories: true)
         try? fm.createDirectory(at: patchActiveURL, withIntermediateDirectories: true)
 
-        let readmeURL = documentsURL.appendingPathComponent("使用說明_熱更新與存檔.txt", isDirectory: false)
+        let readmeURL = documentsURL.appendingPathComponent("README_ROSurvivors.txt", isDirectory: false)
         if !fm.fileExists(atPath: readmeURL.path) {
             let guide = """
             RO倖存者（iOS 單機熱更新版）檔案放置說明：
 
-            1. 熱更新：將 PC 端產出的 patch.zip 直接放入本資料夾根目錄，完整關閉並重新開啟 App 即自動進行 SHA-256 校驗與更新。
-            2. 存檔互通：將 PC 版 local_save.json 放入 saves/ 資料夾中（或直接放入本根目錄，下次啟動會自動備份並匯入至 saves/local_save.json）。
+            1. 熱更新：將 PC 端產出的 patch.zip 直接放入本資料夾根目錄（或點擊遊戲左下角齒輪選單 → 套用熱更新），完整關閉並重新開啟 App 即自動進行 SHA-256 校驗與更新。
+            2. 存檔互通：將 PC 版 local_save.json 放入 saves/ 資料夾中（或點擊遊戲左下角齒輪選單 → 匯入存檔 / 匯出存檔）。
             """
             try? Data(guide.utf8).write(to: readmeURL, options: .atomic)
         }
