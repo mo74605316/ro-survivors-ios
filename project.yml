@@ -22,13 +22,12 @@ targets:
       - path: Sources/ROSurvivorsApp
       - path: Resources/Assets.xcassets
       - path: Resources/LaunchScreen.storyboard
+        buildPhase: resources
       - path: Resources/native_offline_bridge.js
         buildPhase: resources
       - path: WebBundle
         type: folder
         buildPhase: resources
-    info:
-      path: Resources/Info.plist
     settings:
       base:
         PRODUCT_NAME: ROSurvivors

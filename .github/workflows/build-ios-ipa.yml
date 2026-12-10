@@ -43,6 +43,17 @@ jobs:
       - name: Generate Xcode Project
         run: xcodegen generate
 
+      - name: Verify generated project.pbxproj & source Info.plist
+        run: |
+          echo "=== Checking LaunchScreen.storyboard in project.pbxproj ==="
+          grep -n "LaunchScreen.storyboard" ROSurvivors.xcodeproj/project.pbxproj
+          echo "=== Checking Resources/Info.plist was NOT overwritten by XcodeGen ==="
+          /usr/libexec/PlistBuddy -c "Print :UILaunchStoryboardName" Resources/Info.plist
+          /usr/libexec/PlistBuddy -c "Print :UIFileSharingEnabled" Resources/Info.plist
+          /usr/libexec/PlistBuddy -c "Print :LSSupportsOpeningDocumentsInPlace" Resources/Info.plist
+          /usr/libexec/PlistBuddy -c "Print :UISupportsDocumentBrowser" Resources/Info.plist
+          /usr/libexec/PlistBuddy -c "Print :CFBundleDisplayName" Resources/Info.plist
+
       - name: Build Unsigned Release Archive
         run: |
           xcodebuild archive \
@@ -56,6 +67,44 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             DEVELOPMENT_TEAM="" \
             | tail -n 120
+
+      - name: Verify compiled .app LaunchScreen & Info.plist (Hard Gate)
+        run: |
+          APP_PATH="build/ROSurvivors.xcarchive/Products/Applications/ROSurvivors.app"
+          echo "=== Top-level contents of ROSurvivors.app ==="
+          ls -la "$APP_PATH"
+          if [ -d "$APP_PATH/LaunchScreen.storyboardc" ]; then
+            echo "[OK] Found $APP_PATH/LaunchScreen.storyboardc"
+            ls -la "$APP_PATH/LaunchScreen.storyboardc"
+          elif [ -d "$APP_PATH/Base.lproj/LaunchScreen.storyboardc" ]; then
+            echo "[OK] Found $APP_PATH/Base.lproj/LaunchScreen.storyboardc"
+            ls -la "$APP_PATH/Base.lproj/LaunchScreen.storyboardc"
+          else
+            echo "::error::CRITICAL: LaunchScreen.storyboardc is MISSING from ROSurvivors.app!"
+            exit 1
+          fi
+          echo "=== Compiled ROSurvivors.app/Info.plist ==="
+          plutil -p "$APP_PATH/Info.plist"
+          LAUNCH_NAME=$(/usr/libexec/PlistBuddy -c "Print :UILaunchStoryboardName" "$APP_PATH/Info.plist")
+          FILE_SHARE=$(/usr/libexec/PlistBuddy -c "Print :UIFileSharingEnabled" "$APP_PATH/Info.plist")
+          OPEN_IN_PLACE=$(/usr/libexec/PlistBuddy -c "Print :LSSupportsOpeningDocumentsInPlace" "$APP_PATH/Info.plist")
+          if [ "$LAUNCH_NAME" != "LaunchScreen" ]; then
+            echo "::error::UILaunchStoryboardName mismatch: '$LAUNCH_NAME'"
+            exit 1
+          fi
+          if [ "$FILE_SHARE" != "true" ] || [ "$OPEN_IN_PLACE" != "true" ]; then
+            echo "::error::File sharing flags missing in compiled Info.plist!"
+            exit 1
+          fi
+          if /usr/libexec/PlistBuddy -c "Print :UILaunchImages" "$APP_PATH/Info.plist" 2>/dev/null; then
+            echo "::error::Legacy UILaunchImages key found in compiled Info.plist!"
+            exit 1
+          fi
+          if [ ! -f "$APP_PATH/WebBundle/build/main-B5fPZH1M.js" ]; then
+            echo "::error::WebBundle/build/main-B5fPZH1M.js missing from .app!"
+            exit 1
+          fi
+          echo "[OK] All compiled .app gates PASSED!"
 
       - name: Package Unsigned IPA
         run: |

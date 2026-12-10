@@ -12,6 +12,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
     private var pendingPatchOutcome: PatchOutcome = .none
     private var hasPresentedPatchAlert = false
     private var activePickerMode: PickerMode?
+    private var lastLaidOutSize: CGSize = .zero
 
     private lazy var vaultGearButton: UIButton = {
         let btn = UIButton(type: .system)
@@ -61,6 +62,11 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
         super.viewDidLayoutSubviews()
         if let wv = webView, wv.frame != view.bounds {
             wv.frame = view.bounds
+        }
+        if view.bounds.size != lastLaidOutSize && view.bounds.width > 0 && view.bounds.height > 0 {
+            lastLaidOutSize = view.bounds.size
+            let js = "try{window.dispatchEvent(new Event('resize'));}catch(e){}"
+            webView?.evaluateJavaScript(js, completionHandler: nil)
         }
     }
 
