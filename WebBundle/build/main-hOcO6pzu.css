@@ -59,23 +59,53 @@ html.touch #hud #ro-mt-btn{left:12px;bottom:98px}
 .ro-cs-empty{padding:16px 8px;text-align:center;color:var(--ro-muted);font-size:12.5px}
 .ro-cs-hint,.ro-cs-max{margin-top:8px;font-size:11.5px;color:var(--ro-muted);line-height:1.45}
 
-/* Phase 6: Mobile Portrait Mode Layout Polish (Safe Area, Mount Button, Lobby Actions & Custom Modals) */
+/* Phase 6: Mobile Portrait Mode Layout Refactored from mobile_offline + iOS Safe Area + All v2 Features */
 html.touch #hud #ro-mt-btn{left:max(12px,env(safe-area-inset-left));bottom:calc(max(10px,env(safe-area-inset-bottom)) + 74px)}
-@media(orientation:portrait)and (max-width:720px){
-  #splash{padding-bottom:max(24px,env(safe-area-inset-bottom))}
-  .sp-card{max-height:calc(100dvh - 180px);width:min(380px,calc(100vw - 24px))}
-  #basic-info{top:max(10px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left))}
+@media(orientation:portrait)and (max-width:1024px){
+  /* 1. Landing / Title Screen: single-column centered stack, zero right-edge clipping */
+  #splash{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;box-sizing:border-box;width:100vw;padding:calc(max(14px,env(safe-area-inset-top)) + 44px) max(12px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+  body:has(#splash:not(.menu)) .sp-top{left:50%;right:auto;transform:translateX(-50%);top:max(10px,env(safe-area-inset-top));max-width:calc(100vw - 16px);flex-wrap:nowrap;justify-content:center;gap:6px}
+  .sp-logo{width:100%;max-width:min(92vw,400px);gap:6px;zoom:1;align-items:center}
+  .sp-logo-name span{font-size:clamp(54px,16vw,96px)}
+  .sp-logo-name b{font-size:clamp(20px,5.8vw,34px);padding:.12em .9em .1em}
+  .sp-logo small{font-size:clamp(12px,3.4vw,15px);max-width:92vw}
+  .sp-tags{display:none}
+  .sp-card{width:min(92vw,400px);max-width:calc(100vw - 24px);max-height:calc(100dvh - 230px - env(safe-area-inset-top) - env(safe-area-inset-bottom));margin:0 auto;box-sizing:border-box}
+  .sp-card .ro-title{padding:10px 14px;font-size:var(--fs-lg)}
+  .sp-card .ro-body{padding:12px 14px;gap:8px}
+  .sp-feat{font-size:var(--fs-md);padding:8px 10px}
+  /* 2. Town (Prontera) Portrait Layout & Safe Area */
   #lobby-place{top:max(10px,env(safe-area-inset-top))}
+  #chat-toggle{top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left))}
   #lobby-actions{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));transform:none;width:auto;max-width:none;display:flex;flex-wrap:wrap;justify-content:center;gap:5px;bottom:max(10px,env(safe-area-inset-bottom))}
   #lobby-actions .ro-btn,html.touch #ro-mt-lobby-btn{padding:5px 9px;font-size:12px;min-height:36px}
   #lobby-prompt{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 92px)}
-  #hud #ro-mt-btn,html.touch #hud #ro-mt-btn{left:auto;right:max(10px,env(safe-area-inset-right));bottom:calc(max(10px,env(safe-area-inset-bottom)) + 104px);min-width:82px;height:42px;padding:3px 10px;font-size:12.5px}
-  .ro-window{max-width:calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right))}
+  /* 3. Combat HUD Portrait Layout (Top HP/EXP, Minimap, 4/5/6-Slot Skillbar, Virtual Joystick Clear) */
+  :root{--col-w:104px;--col-r:max(8px,env(safe-area-inset-right));--col-t:max(10px,env(safe-area-inset-top))}
+  #basic-info{top:max(10px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));width:min(216px,calc(100vw - 134px))}
+  #buffs,html.touch #buffs{left:max(8px,env(safe-area-inset-left));top:calc(max(10px,env(safe-area-inset-top)) + 68px)}
+  #skillbar,html.touch #skillbar{bottom:max(10px,env(safe-area-inset-bottom));max-width:calc(100vw - 16px);gap:4px;padding:4px}
+  #runitems,html.touch #runitems{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 58px);max-width:calc(100vw - 16px)}
+  #hud #ro-mt-btn,html.touch #hud #ro-mt-btn{left:auto;right:max(10px,env(safe-area-inset-right));bottom:calc(max(10px,env(safe-area-inset-bottom)) + 98px);min-width:80px;height:40px;padding:3px 10px;font-size:12px}
+  /* 4. Modals, Expedition Category Tabs, Card Synth +5, Jeweler 23-Job Picker, Upgrade Picker */
+  .ro-window{max-width:calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right));max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+  .stg-cats{display:flex;flex-wrap:wrap;gap:4px;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .stg-cats .inv-chip{flex:0 0 auto;white-space:nowrap;padding:3px 8px;font-size:11px}
+  .tabs{flex-wrap:wrap;gap:4px}
   .jw-job-box{max-height:130px}
   .jw-job-grp{flex-direction:column;gap:3px}
   .jw-job-gl{padding-top:0;min-width:0}
   .ro-cs-wrap{max-width:100%}
-  .ro-cs-list{max-height:42dvh}
+  .ro-cs-list{max-height:44dvh}
+  .ro-cs-row{gap:6px;padding:6px}
   .pk-acts{gap:6px 4px}
   .pk-acts .pk-act{font-size:11px;padding:0 6px}
+}
+@media(orientation:portrait)and (max-width:420px){
+  #skillbar .skill-slot{width:36px;height:36px;border-radius:9px}
+  #skillbar .skill-slot img{width:24px;height:24px}
+}
+@media(orientation:portrait)and (max-width:360px){
+  #skillbar .skill-slot{width:32px;height:32px;border-radius:8px}
+  #skillbar .skill-slot img{width:20px;height:20px}
 }
