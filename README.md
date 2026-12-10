@@ -19,9 +19,9 @@
    - 啟動時偵測 `Documents/patch.zip` → 解壓至隔離區 `Documents/patch_staging/` → 逐檔驗證 `patch_manifest.json` 內的檔案存在、Byte 大小與 `CryptoKit.SHA256`。
    - **全部通過**：原子合併覆蓋至 `Documents/patch_active/`、清除暫存與 `patch.zip`，彈出原生更新完成提示。
    - **任一失敗**：清空暫存區、將損毀包更名為 `Documents/patch_corrupted.zip` 避免無限重試，彈出原生錯誤警告並維持原穩定版本正常啟動。
-4. **檔案 App 文件共享與橫向滿版**
+4. **檔案 App 文件共享與直／橫雙向滿版**
    - `Info.plist` 已啟用 `UIFileSharingEnabled = YES` 與 `LSSupportsOpeningDocumentsInPlace = YES`。
-   - 鎖定橫向（Landscape Left / Right）、隱藏狀態列與 Home Indicator、停用捲動回彈與長按選字。
+   - 支援手機與平板 **直式（Portrait）與橫式（Landscape）自動旋轉**，旋轉時即時通知 PixiJS 3D 鏡頭與 HUD 重算尺寸，隱藏狀態列與 Home Indicator、停用捲動回彈與長按選字。
 
 ---
 

@@ -9,7 +9,9 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
     override var prefersStatusBarHidden: Bool { true }
     override var prefersHomeIndicatorAutoHidden: Bool { true }
     override var preferredScreenEdgesDeferringSystemGestures: UIRectEdge { .all }
-    override var supportedInterfaceOrientations: UIInterfaceOrientationMask { [.landscapeLeft, .landscapeRight] }
+    override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
+        UIDevice.current.userInterfaceIdiom == .pad ? .all : .allButUpsideDown
+    }
     override var shouldAutorotate: Bool { true }
 
     override func viewDidLoad() {
@@ -71,6 +73,24 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         presentPatchNotificationIfNeeded()
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        if let wv = webView, wv.frame != view.bounds {
+            wv.frame = view.bounds
+        }
+    }
+
+    override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {
+        super.viewWillTransition(to: size, with: coordinator)
+        coordinator.animate(alongsideTransition: { [weak self] _ in
+            guard let self = self else { return }
+            self.webView?.frame = CGRect(origin: .zero, size: size)
+        }, completion: { [weak self] _ in
+            let js = "try{window.dispatchEvent(new Event('resize'));setTimeout(function(){window.dispatchEvent(new Event('resize'));},120);}catch(e){}"
+            self?.webView?.evaluateJavaScript(js, completionHandler: nil)
+        })
     }
 
     private func presentPatchNotificationIfNeeded() {

@@ -20,6 +20,6 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         _ application: UIApplication,
         supportedInterfaceOrientationsFor window: UIWindow?
     ) -> UIInterfaceOrientationMask {
-        [.landscapeLeft, .landscapeRight]
+        UIDevice.current.userInterfaceIdiom == .pad ? .all : .allButUpsideDown
     }
 }

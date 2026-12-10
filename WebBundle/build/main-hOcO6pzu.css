@@ -58,3 +58,24 @@ html.touch #hud #ro-mt-btn{left:12px;bottom:98px}
 .ro-cs-sub{font-size:11px;color:var(--ro-muted);margin-top:2px}
 .ro-cs-empty{padding:16px 8px;text-align:center;color:var(--ro-muted);font-size:12.5px}
 .ro-cs-hint,.ro-cs-max{margin-top:8px;font-size:11.5px;color:var(--ro-muted);line-height:1.45}
+
+/* Phase 6: Mobile Portrait Mode Layout Polish (Safe Area, Mount Button, Lobby Actions & Custom Modals) */
+html.touch #hud #ro-mt-btn{left:max(12px,env(safe-area-inset-left));bottom:calc(max(10px,env(safe-area-inset-bottom)) + 74px)}
+@media(orientation:portrait)and (max-width:720px){
+  #splash{padding-bottom:max(24px,env(safe-area-inset-bottom))}
+  .sp-card{max-height:calc(100dvh - 180px);width:min(380px,calc(100vw - 24px))}
+  #basic-info{top:max(10px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left))}
+  #lobby-place{top:max(10px,env(safe-area-inset-top))}
+  #lobby-actions{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));transform:none;width:auto;max-width:none;display:flex;flex-wrap:wrap;justify-content:center;gap:5px;bottom:max(10px,env(safe-area-inset-bottom))}
+  #lobby-actions .ro-btn,html.touch #ro-mt-lobby-btn{padding:5px 9px;font-size:12px;min-height:36px}
+  #lobby-prompt{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 92px)}
+  #hud #ro-mt-btn,html.touch #hud #ro-mt-btn{left:auto;right:max(10px,env(safe-area-inset-right));bottom:calc(max(10px,env(safe-area-inset-bottom)) + 104px);min-width:82px;height:42px;padding:3px 10px;font-size:12.5px}
+  .ro-window{max-width:calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right))}
+  .jw-job-box{max-height:130px}
+  .jw-job-grp{flex-direction:column;gap:3px}
+  .jw-job-gl{padding-top:0;min-width:0}
+  .ro-cs-wrap{max-width:100%}
+  .ro-cs-list{max-height:42dvh}
+  .pk-acts{gap:6px 4px}
+  .pk-acts .pk-act{font-size:11px;padding:0 6px}
+}
